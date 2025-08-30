@@ -1,0 +1,30 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load survey responses
+df = pd.read_excel("IITK_Hall6_Mess_Responses_400.xlsx")
+
+# 1. Average Ratings Bar Chart
+avg_ratings = df[['Food Taste','Hygiene','Quantity','Service Timeliness']].mean()
+plt.figure(figsize=(7,5))
+sns.barplot(x=avg_ratings.index, y=avg_ratings.values)
+plt.title("Average Student Ratings (1-5 scale)")
+plt.ylabel("Average Rating")
+plt.xticks(rotation=20)
+plt.show()
+
+# 2. Histogram of Overall Satisfaction
+plt.figure(figsize=(7,5))
+sns.histplot(df['Overall Satisfaction'], bins=5, kde=True)
+plt.title("Distribution of Overall Satisfaction")
+plt.xlabel("Satisfaction Score (1-5)")
+plt.ylabel("Number of Students")
+plt.show()
+
+# 3. Pie Chart of Key Issues Reported
+issue_counts = df['Main Issue'].value_counts()
+plt.figure(figsize=(6,6))
+plt.pie(issue_counts, labels=issue_counts.index, autopct='%1.1f%%', startangle=140)
+plt.title("Key Mess Issues Reported by Students")
+plt.show()
